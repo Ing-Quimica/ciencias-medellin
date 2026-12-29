@@ -1,0 +1,22 @@
+---
+import Icono from './Icono.astro';
+import Letras from './Letras.astro';
+import { AUTORES } from '../data/autores.js';
+---
+<section class="hechos" aria-label="Quiénes hicieron esta web">
+  <div class="ancho">
+    <p class="hechos__t">Esta web la diseñaron y programaron</p>
+    <ul>
+      {AUTORES.map((a) => <li><Letras texto={a.nombre} /><div class="hechos__redes">{a.redes.map((r) => <a href={r.url} rel="author" aria-label={`${r.red} de ${a.nombre}`} title={r.url.startsWith('mailto:') ? r.url.slice(7) : r.red}><Icono nombre={r.icono} px={26} /></a>)}</div></li>)}
+    </ul>
+  </div>
+</section>
+<footer class="pie">
+  <div class="ancho pie__in">
+    <img class="pal" src="/img/marca.svg" alt="Ciencias Medellín" width="210" height="78" loading="lazy" />
+    <div>
+      <p>Proyecto estudiantil sin ánimo de lucro. No es un sitio oficial de la Universidad Nacional de Colombia: confirma fechas y trámites en <a href="https://ciencias.medellin.unal.edu.co/">ciencias.medellin.unal.edu.co</a>.</p>
+      <p>Fotos: Wikimedia Commons (Medios Digitales, Dhg94, XalD, SajoR, Mariana,mg124 y Tichnor Bros., Inc.).</p>
+    </div>
+  </div>
+</footer>

@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="1024" height="1024">
+  <defs><clipPath id="d"><circle r="96"/></clipPath></defs>
+  <g clip-path="url(#d)">
+    <circle r="100" fill="#fff"/>
+    <circle r="71" fill="none" stroke="#38BDF8" stroke-width="30"/>
+    <g fill="#0B2738">
+      <circle cx="0" cy="-71" r="5.5"/><circle cx="71" cy="0" r="5.5"/><circle cx="0" cy="71" r="5.5"/><circle cx="-71" cy="0" r="5.5"/>
+      <rect x="-4" y="-75" width="8" height="8" rx="1.5" transform="rotate(45) translate(0 -71)"/>
+      <rect x="-4" y="-75" width="8" height="8" rx="1.5" transform="rotate(135) translate(0 -71)"/>
+      <rect x="-4" y="-75" width="8" height="8" rx="1.5" transform="rotate(225) translate(0 -71)"/>
+      <rect x="-4" y="-75" width="8" height="8" rx="1.5" transform="rotate(315) translate(0 -71)"/>
+    </g>
+    <path d="M-48 -36H48A10 10 0 0 1 58 -26V28A10 10 0 0 1 48 38H-48A10 10 0 0 1 -58 28V-26A10 10 0 0 1 -48 -36ZM-22 44H22L28 56H-28Z" fill="#0B2738" stroke="#fff" stroke-width="11" stroke-linejoin="round" paint-order="stroke"/>
+    <path d="M-24 -12L-40 2L-24 16M24 -12L40 2L24 16M7 -18L-7 22" fill="none" stroke="#38BDF8" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  </g>
+</svg>

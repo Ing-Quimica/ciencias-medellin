@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-100 -100 200 200" width="1024" height="1024">
+  <defs><clipPath id="d"><circle r="96"/></clipPath></defs>
+  <g clip-path="url(#d)">
+    <circle r="100" fill="#fff"/>
+    <circle r="71" fill="none" stroke="#34D399" stroke-width="30"/>
+    <g fill="#0D3B2E">
+      <circle cx="0" cy="-71" r="6"/><circle cx="61.5" cy="-35.5" r="4.5"/><circle cx="61.5" cy="35.5" r="4.5"/>
+      <circle cx="0" cy="71" r="6"/><circle cx="-61.5" cy="35.5" r="4.5"/><circle cx="-61.5" cy="-35.5" r="4.5"/>
+    </g>
+    <g stroke="#fff" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M-24 -52C-24 -22 24 -22 24 0C24 22 -24 22 -24 52"/>
+      <path d="M24 -52C24 -22 -24 -22 -24 0C-24 22 24 22 24 52"/>
+      <path d="M-19 -36H19M-19 36H19M-12 -14H12M-12 14H12"/>
+    </g>
+    <g stroke="#0D3B2E" stroke-width="8" stroke-linecap="round" stroke-linejoin="round" fill="none">
+      <path d="M-19 -36H19M-19 36H19M-12 -14H12M-12 14H12"/>
+      <path d="M-24 -52C-24 -22 24 -22 24 0C24 22 -24 22 -24 52"/>
+      <path d="M24 -52C24 -22 -24 -22 -24 0C-24 22 24 22 24 52" stroke="#10B981"/>
+    </g>
+    <path d="M4 -12C22 -30 46 -26 48 -4C28 10 10 4 4 -12Z" fill="#34D399" stroke="#fff" stroke-width="6" stroke-linejoin="round" paint-order="stroke"/>
+  </g>
+</svg>

@@ -1,0 +1,9 @@
+---
+import Base from '../layouts/Base.astro';
+import Rutas from '../components/Rutas.astro';
+import datos from '../data/intercampus.json';
+---
+<Base titulo="Rutas intercampus UNAL Medellín: horarios y mapa" pagina="rutas"
+  descripcion={`Horarios del bus intercampus de la UNAL Medellín (Robledo, El Volador y Río) y rutas a las estaciones Hospital, Suramericana y Caribe del metro. Semestre ${datos.semestre}.`}>
+  <Rutas />
+</Base>

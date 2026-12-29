@@ -1,0 +1,153 @@
+---
+import '../styles/inicio.css';
+import Base from '../layouts/Base.astro';
+import Icono from '../components/Icono.astro';
+import Letras from '../components/Letras.astro';
+import Paso from '../components/Paso.astro';
+import Visor from '../components/Visor.astro';
+import { CARRERAS } from '../data/carreras.js';
+import { FOTOS } from '../data/fotos.js';
+
+// Informe de gestión 2026 de la Facultad de Ciencias (2026-1: 1.576 pregrado + 142 posgrado)
+const CIFRAS = [['1.718', 'estudiantes'], ['6', 'pregrados'], ['63', 'laboratorios'], ['37', 'grupos de investigación']];
+const LOGROS = [
+  { n: '4', de: 'de 6', texto: 'pregrados con acreditación de alta calidad' },
+  { n: '15', texto: 'grupos en A1 y A de MinCiencias' },
+  { n: '80', de: '%', texto: 'de los pregrados de la sede ven ciencias aquí' },
+];
+const ESCENAS = [
+  { archivo: 'g-laser', ancho: 1100, alto: 734, foco: '55% 50%', alt: 'Laboratorio de Láseres y Espectroscopía en la Facultad de Ciencias', titulo: 'Aprendes en laboratorio', texto: '63 laboratorios y 37 grupos de investigación entre Biociencias, Física, Química y Geociencias.' },
+  { archivo: 'g-arboretum', ancho: 1200, alto: 800, foco: '50% 50%', alt: 'Senderos y palmas del Arboretum y Palmetum en El Volador', titulo: 'Estudias en un campus vivo', texto: 'El Arboretum y Palmetum, el Herbario MEDEL y el Museo Entomológico Francisco Luis Gallego.' },
+  { archivo: 'h-ajedrez', ancho: 1200, alto: 896, foco: '50% 50%', alt: 'Plazuela del Ajedrez en el campus El Volador', titulo: 'Hay vida fuera de clase', texto: 'Plazuela del Ajedrez, canchas, piscina, grupos culturales y bienestar en el campus El Volador.' },
+];
+// Fotos reales de Wikimedia Commons (Dominio público y CC BY-SA 3.0 / 4.0)
+const HISTORIA = [
+  { anio: '1927', texto: 'Nace el Herbario MEDEL, archivo botánico de la región', archivo: 'a-postal', ancho: 1200, alto: 765, foco: '50% 50%', alt: 'Postal histórica del campus en Medellín', pie: 'Postal histórica de la sede. Dominio público, Tichnor Bros.' },
+  { anio: '1937', texto: 'Francisco Luis Gallego inicia la colección entomológica', archivo: 'a-gallego', ancho: 1200, alto: 900, foco: '50% 50%', alt: 'Auditorio Francisco Luis Gallego en el bloque 41', pie: 'Auditorio Francisco Luis Gallego. Foto: XalD, CC BY-SA 4.0' },
+  { anio: '1941', texto: 'Se levantan los primeros edificios en El Volador', archivo: 'a-b11', ancho: 1200, alto: 900, foco: '50% 45%', alt: 'Fachada del bloque 11 en el campus El Volador', pie: 'Bloque 11 en El Volador. Foto: XalD, CC BY-SA 4.0' },
+  { anio: '1975', texto: 'El Acuerdo 80 del CSU crea la Facultad de Ciencias', archivo: 'h-volador', ancho: 1400, alto: 1050, foco: '50% 40%', alt: 'Bloque 21, sede de la Decanatura de Ciencias en El Volador', pie: 'Bloque 21, Facultad de Ciencias. Foto: SajoR, Dominio público' },
+  { anio: '1983', texto: 'Se funda el Instituto de Ciencias Naturales y Ecología', archivo: 'g-arboretum', ancho: 1200, alto: 800, foco: '50% 50%', alt: 'Arboretum y Palmetum del campus El Volador', pie: 'Arboretum y Palmetum. Foto: Medios Digitales, CC BY-SA 4.0' },
+  { anio: '1998', texto: 'Nace Ingeniería Física y se amplían los pregrados', archivo: 'g-laser', ancho: 1100, alto: 734, foco: '50% 50%', alt: 'Laboratorio de Láseres y Espectroscopía', pie: 'Laboratorio de Láseres. Foto: Medios Digitales, CC BY-SA 4.0' },
+  { anio: '2026', texto: 'Más de 50 años impulsando la ciencia desde Medellín', archivo: 'g-b16', ancho: 1200, alto: 900, foco: '50% 50%', alt: 'Bloque 16 de Ciencias visto desde el bloque 41', pie: 'Bloque 16 en El Volador. Foto: XalD, CC BY-SA 3.0' },
+];
+const filas = [FOTOS.slice(0, 8), FOTOS.slice(8)];
+---
+<Base titulo="Ciencias Medellín · Pregrados de la UNAL, rutas y trámites" pagina="inicio"
+  descripcion="Los seis pregrados de la Facultad de Ciencias en la UNAL Medellín: cómo entrar, rutas intercampus, calendario, trámites, armador de horarios y calculadora de PAPA.">
+  <link slot="head" rel="preload" as="image" href="/img/h-volador.webp" fetchpriority="high" />
+  <main>
+    <section class="portada" data-portada>
+      <div class="portada__foto" data-foto><img src="/img/h-volador.webp" alt="Bloque 21 de la Facultad de Ciencias en el campus El Volador" width="1400" height="1050" /></div>
+      <div class="ancho portada__in">
+        <h1><img class="portada__logo" data-logo src="/img/marca.svg" alt="Ciencias Medellín" width="720" height="266" /><span class="solo-lector">, la web estudiantil de la Facultad de Ciencias de la Universidad Nacional de Colombia (UNAL), sede Medellín</span></h1>
+        <div class="portada__p vidrio" data-panel>
+          <p>La Facultad de Ciencias de la Universidad Nacional (UNAL), en Medellín. Ciencia desde 1975.</p>
+          <dl class="cifras">{CIFRAS.map(([n, t]) => <div><dt>{t}</dt><dd data-n>{n}</dd></div>)}</dl>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec aqui">
+      <div class="ancho">
+        <div class="aqui__cab"><h2 class="resalta">Tu ciencia <mark>empieza aquí</mark></h2><p>Si estás escogiendo universidad, esto es lo que encuentras en Ciencias.</p></div>
+        <ul class="logros" data-rv>
+          {LOGROS.map((l) => <li><b><span data-n>{l.n}</span>{l.de && <small>{l.de}</small>}</b><span>{l.texto}</span></li>)}
+        </ul>
+        <div class="escenas" data-rvs>
+          {ESCENAS.map((e) => (
+            <article><div class="escenas__f"><img src={`/img/${e.archivo}.webp`} alt={e.alt} width={e.ancho} height={e.alto} loading="lazy" style={`object-position:${e.foco}`} /></div><h3>{e.titulo}</h3><p>{e.texto}</p></article>
+          ))}
+        </div>
+        <div class="gratis" data-rv>
+          <img src="/img/h-campus.webp" alt="Estudiantes compartiendo en las zonas verdes del campus El Volador" width="1200" height="800" loading="lazy" />
+          <div class="gratis__t">
+            <h3 class="resalta">Tu matrícula puede salir <mark>gratis</mark></h3>
+            <p>La Nacional es pública. Con la Política de Gratuidad, si cumples los requisitos, el Estado paga tu matrícula de pregrado.</p>
+            <a class="boton" href="https://admisiones.unal.edu.co/pregrado/">Cómo entrar</a>
+          </div>
+        </div>
+        <p class="fuente">Datos del <a href="https://ciencias.medellin.unal.edu.co/la-facultad/informes-de-gestion">informe de gestión 2026 de la Facultad</a> y su <a href="https://ciencias.medellin.unal.edu.co/la-facultad/historia">reseña histórica</a>.</p>
+      </div>
+    </section>
+
+    <section class="sec historia">
+      <div class="ancho">
+        <div class="historia__in" data-historia>
+          <div class="marco" data-marco>
+            {HISTORIA.map((h, i) => <figure class:list={{ on: i === 0 }}><img src={`/img/${h.archivo}.webp`} alt={h.alt} width={h.ancho} height={h.alto} loading="lazy" style={`object-position:${h.foco}`} /><figcaption>{h.pie}</figcaption></figure>)}
+          </div>
+          <div class="historia__t">
+            <Letras class="titulo" texto="Desde 1975" />
+            <p class="grande">Nació con Matemáticas, Física, Química, Biología y Geociencias. Hoy respalda las ciencias básicas de toda la sede e impulsa la investigación en El Volador.</p>
+            <ol class="anios" data-anios>
+              {HISTORIA.map((h, i) => <li class:list={{ on: i === 0 }}><b>{h.anio}</b><span>{h.texto}</span></li>)}
+            </ol>
+          </div>
+          <div class="tramos" data-tramos aria-hidden="true">{HISTORIA.map(() => <i></i>)}</div>
+        </div>
+        <div class="lema" data-rv><p>Más de 50 años en El Volador</p><Letras texto="Ciencia que transforma" /></div>
+      </div>
+    </section>
+
+    <section class="sec">
+      <div class="ancho">
+        <div class="sec__cab"><Letras class="titulo" texto="Seis carreras" /><p>Matemáticas, datos, biotecnología, física, química y computación. <a href="/carreras">Conoce los seis pregrados</a>.</p></div>
+        <ul class="sellos" data-rvs>
+          {CARRERAS.map((c) => {
+            const Tag = c.url ? 'a' : 'div';
+            return <li><Tag class="sello" href={c.url || undefined} data-carrera={c.url ? c.id : undefined} data-nombre={c.nombre} data-colores={`${c.acento},${c.fondo}`}><img src={`/img/logo-${c.id}.webp`} alt="" width="124" height="124" loading="lazy" />{c.nombre}</Tag></li>;
+          })}
+        </ul>
+      </div>
+    </section>
+
+    <section class="lleva" data-instalar>
+      <div class="ancho lleva__in">
+        <div class="lleva__t">
+          <h2 class="resalta">Lleva a Ciencias <mark>en tu celular</mark></h2>
+          <p>Rutas, herramientas y fechas a un toque, y lo último que viste funciona sin internet.</p>
+          <button type="button" class="boton boton--claro"><Icono nombre="download" px={20} />Instalar la app</button>
+        </div>
+        <div class="tels" aria-hidden="true">{['rutas', 'herramientas', 'inicio'].map((p) => <img class={`tel tel--${p}`} src={`/img/app/pantalla-${p}.webp`} alt="" width="585" height="1266" loading="lazy" />)}</div>
+      </div>
+    </section>
+
+    <section class="contacto">
+      <img data-px src="/img/h-aerea.webp" alt="Vista aérea del campus El Volador y el bloque 41 entre árboles" width="1800" height="1013" loading="lazy" />
+      <div class="ancho">
+        <div class="contacto__p vidrio" data-rv>
+          <Letras texto="Contacto" />
+          <p class="contacto__n">¿Tienes dudas? Estos son los canales oficiales de la Facultad.</p>
+          <ul class="datos">
+            <li><Icono nombre="map-pin" px={26} /><span><b>Carrera 65 # 59A-110</b>Campus El Volador, Bloque 21, Medellín</span></li>
+            <li><Icono nombre="phone" px={26} /><span><b>Teléfono</b><a href="tel:+576044309000">+57 (604) 430 9000</a></span></li>
+            <li><Icono nombre="instagram" px={26} /><span><b>Instagram</b><a href="https://www.instagram.com/cienciasunmedellin/">@cienciasunmedellin</a></span></li>
+            <li><Icono nombre="globe" px={26} /><span><b>Página web</b><a href="https://ciencias.medellin.unal.edu.co/">ciencias.medellin.unal.edu.co</a></span></li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section class="sec galeria">
+      <div class="ancho galeria__cab"><h2 class="resalta">Recuerdos que <mark>te llevas</mark></h2><p>Laboratorios, zonas verdes, deporte, museos y vida en El Volador.</p></div>
+      <div class="cintas" data-galeria="todas">
+        {filas.map((fila, i) => (
+          <div class:list={['pista', { 'pista--r': i }]}>
+            {[...fila, ...fila].map((f, j) => (
+              <button type="button" class="ft" data-foto={f.archivo} aria-label={`Ampliar: ${f.texto}`} tabindex={j < fila.length ? undefined : -1} aria-hidden={j < fila.length ? undefined : 'true'}>
+                <img src={`/img/${f.archivo}.webp`} alt="" width={Math.round((268 * f.ancho) / f.alto)} height="268" loading="lazy" />
+              </button>
+            ))}
+          </div>
+        ))}
+      </div>
+    </section>
+  </main>
+
+  <Visor />
+  <Paso />
+</Base>
+
+<script>
+  import '../scripts/historia.js';
+</script>
