@@ -6,6 +6,13 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.8.0] - 2026-12-29
+
+### Añadido
+
+- «Cuadra tu horario»: las materias de los seis pregrados de Ciencias, cada compartida una sola vez. Oferta 2026-2; las que Minas ya tiene en 2027-1 salen con esa.
+
+
 ### Añadido
 
 - «Cuadra tu horario» se puede instalar como app propia, con su ícono y un botón arriba a la derecha. Es aparte de la app de Minas.

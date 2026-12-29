@@ -38,6 +38,6 @@ export const Selector = ({ ultima }) => html`<div class="jv elegir">
       <h2 id="gracias">Gracias a quienes pasaron los horarios</h2>
       <ul>${GRACIAS.map((p) => html`<li key=${p.nombre}><img src=${'/img/logo-' + p.carrera + '.webp'} alt=${CARRERAS.find((c) => c.id === p.carrera).nombre} width="32" height="32" loading="lazy" decoding="async" />${p.nombre}</li>`)}</ul>
     </section>`}
-    <p class="elegir__nota">Para los seis pregrados de la Facultad de Ciencias, en la UNAL Medellín. Por ahora incluye las materias de libre elección del campus: buscas tus materias, escoges los grupos y ves de una si dos clases se cruzan. Puedes comparar hasta tres versiones y descargar tu horario como imagen o PDF. La inscripción se hace en el SIA.</p>
+    <p class="elegir__nota">Para los seis pregrados de la Facultad de Ciencias, en la UNAL Medellín. Trae las materias de cada plan y las de libre elección: buscas tus materias, escoges los grupos y ves de una si dos clases se cruzan. Puedes comparar hasta tres versiones y descargar tu horario como imagen o PDF. La inscripción se hace en el SIA.</p>
   </main>
 </div>`;
