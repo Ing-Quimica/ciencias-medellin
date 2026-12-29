@@ -6,6 +6,16 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.9.0] - 2026-12-29
+
+### Cambiado
+
+- «Cuadra tu horario»: 22 materias de Matemáticas con el horario 2027-1 del área curricular, aún sin cupos.
+
+### Corregido
+
+- La dirección de la imagen para compartir y la del horario incluyen la subcarpeta de GitHub Pages.
+
 ## [0.8.0] - 2026-12-29
 
 ### Añadido
