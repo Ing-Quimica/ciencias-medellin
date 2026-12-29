@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.16.2] - 2026-12-29
+
+### Cambiado
+
+- El cambio de facultad lleva a la dirección de Arquitectura en Vercel.
+
 ## [0.16.1] - 2026-12-29
 
 ### Corregido
