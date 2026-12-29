@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.16.1] - 2026-12-29
+
+### Corregido
+
+- El cambio de facultad lleva a la nueva dirección de Ciencias Humanas y Económicas.
+
 ## [0.16.0] - 2026-12-29
 
 ### Cambiado
