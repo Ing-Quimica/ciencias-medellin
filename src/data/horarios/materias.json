@@ -71,7 +71,7 @@
 "3006918":{"nombre":"Análisis de regresión","creditos":4,"pide":["Inferencia estadística"],"al":"2026-12-29","grupos":[["1",["Freddy Hernández Barajas"],10,"",[[1,10,12,"43-309",0],[3,10,12,"43-309",0]]]]},
 "3006920":{"nombre":"Análisis factorial de correspondencias","creditos":4,"pide":[],"al":"2026-12-29","grupos":[]},
 "3006922":{"nombre":"Consultoría","creditos":2,"pide":["Análisis de regresión o Modelos lineales I","Análisis multivariado o Introducción al Análisis Multivariado","Series de tiempo I o Series de Tiempo Univariadas"],"al":"2026-12-29","grupos":[["1",["Juan Carlos Salazar Uribe"],14,"",[[0,8,10,"43-110",0]]]]},
-"3006926":{"nombre":"Estadística bayesiana","creditos":4,"pide":["Análisis de regresión"],"al":"2026-12-29","grupos":[["1",["Jhonatan Cardona Jimenez"],22,"",[[2,14,16,"04-109",0],[4,14,16,"04-109",0]]]]},
+"3006926":{"nombre":"Estadística bayesiana","creditos":4,"pide":["Análisis de regresión"],"al":"2026-12-29","sem":"2027-1","grupos":[["1",["Juan Carlos Correa Morales"],30,"",[[2,12,14,"46-208",0],[4,12,14,"46-208",0]]]]},
 "3006927":{"nombre":"Estadística descriptiva y exploratoria","creditos":4,"pide":["Introducción al manejo de datos estadísticos o Introducción profesional"],"al":"2026-12-28","sem":"2027-1","grupos":[["1",["Kenneth Roy Cabrera Torres"],50,"",[[2,8,10,"12-101",0],[4,8,10,"12-101",0]]]]},
 "3006928":{"nombre":"Estadística no paramétrica","creditos":4,"pide":[],"al":"2026-12-29","grupos":[]},
 "3006929":{"nombre":"Inferencia estadística","creditos":4,"pide":["Probabilidad o Teoría básica de la probabilidad"],"al":"2026-12-29","grupos":[["1",["Rene Iral Palomino"],11,"",[[2,14,16,"46-208",0],[4,14,16,"46-208",0]]]]},
