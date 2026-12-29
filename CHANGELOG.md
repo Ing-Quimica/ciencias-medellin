@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.16.0] - 2026-12-29
+
+### Cambiado
+
+- «Cuadra tu horario»: Estadística bayesiana con su oferta 2027-1.
+
 ## [0.15.0] - 2026-12-29
 
 ### Añadido
