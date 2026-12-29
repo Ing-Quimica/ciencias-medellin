@@ -21,7 +21,8 @@ import { versiones } from '../data/horarios/archivos.js';
 
 const titulo = 'Cuadra tu horario · Facultad de Ciencias UNAL';
 const descripcion = 'Elige tu carrera de la Facultad de Ciencias y arma tu horario con los grupos y cupos del SIA, sin choques. Lo que armas se guarda en tu dispositivo.';
-const url = new URL('/horario', Astro.site).href;
+const inicio = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site);
+const url = new URL('horario', inicio).href;
 ---
 <!doctype html>
 <html lang="es">
@@ -36,7 +37,7 @@ const url = new URL('/horario', Astro.site).href;
     <meta property="og:title" content={titulo} />
     <meta property="og:description" content={descripcion} />
     <meta property="og:url" content={url} />
-    <meta property="og:image" content={new URL('/img/og.jpg', Astro.site).href} />
+    <meta property="og:image" content={new URL('img/og.jpg', inicio).href} />
     <link rel="canonical" href={url} />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="apple-touch-icon" href="/img/app/horario-iphone.png" />

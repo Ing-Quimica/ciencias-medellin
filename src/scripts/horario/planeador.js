@@ -385,7 +385,8 @@ export class Planeador extends Component {
     if (cel && this.ordenDe !== s.abierta) { this.ordenDe = s.abierta; this.orden = van.concat(no).map((x) => x.g.id).sort((a, b) => (b === puesto[s.abierta]) - (a === puesto[s.abierta])); }
     const detalle = ab && (ab.g.length ? (ab.pide.length ? 'Pide ' + une(ab.pide.slice(0, 2)) + (ab.pide.length > 2 ? ' y ' + (ab.pide.length - 2) + ' más' : '') : 'Sin prerrequisitos en el SIA') : 'No se dicta este semestre');
     const viejo = ab && C.atrasada(ab, oferta), dia = new Date((ab?.al ?? datos.fecha) + 'T12:00:00');
-    const fecha = `Horarios ${ab?.sem ?? this.props.periodo}, con cupos del ${dia.getDate()} de ${MESES[dia.getMonth()]}.${viejo ? ` Todavía no están los de ${oferta.adelanto}.` : ''}`;
+    const sinCupos = ab?.g.length && ab.g.every((g) => typeof g.cupos !== 'number');
+    const fecha = `Horarios ${ab?.sem ?? this.props.periodo}, ${sinCupos ? 'aún sin cupos publicados' : `con cupos del ${dia.getDate()} de ${MESES[dia.getMonth()]}`}.${viejo ? ` Todavía no están los de ${oferta.adelanto}.` : ''}`;
 
     /* Fichas, opciones y vista previa sobre el tablero */
     const miraG = s.mira && this.grupo(s.mira.cod, s.mira.g), miraT = miraG ? this.topa(s.mira.cod, miraG) : [];
