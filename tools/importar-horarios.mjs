@@ -15,7 +15,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from 
 import { join } from 'node:path';
 import { pathToFileURL } from 'node:url';
 
-export const CARRERA_DE_PLAN = { 3528: 'administrativa', 3529: 'ambiental', 3530: 'civil', 3531: 'control', 3532: 'minas', 3533: 'petroleos', 3534: 'sistemas', 3535: 'electrica', 3536: 'geologica', 3537: 'industrial', 3538: 'mecanica', 3539: 'quimica' };
+export const CARRERA_DE_PLAN = { 3647: 'computacion', 3504: 'estadistica', 3505: 'biologica', 3506: 'fisica', 3507: 'matematicas', 3705: 'quimica' };
 const DIAS = ['LUNES', 'MARTES', 'MIERCOLES', 'JUEVES', 'VIERNES', 'SABADO', 'DOMINGO'];
 // El SIA escribe muchos nombres en mayúsculas y sin algunas tildes
 const TILDES = { algebra: 'álgebra', analitica: 'analítica', admnistración: 'administración', antioquia: 'Antioquia', américa: 'América', américas: 'Américas', catedra: 'cátedra', catedrapedro: 'cátedra Pedro', maquiavelo: 'Maquiavelo', museografia: 'museografía', nicolas: 'Nicolás', practicas: 'prácticas', representacion: 'representación', termodinamica: 'termodinámica', xilologia: 'xilología', xxi: 'XXI', biologia: 'biología', construccion: 'construcción', dinamica: 'dinámica', basico: 'básico', evaluacion: 'evaluación', fisica: 'física', hormigon: 'hormigón', introduccion: 'introducción', mecanica: 'mecánica', cuantica: 'cuántica', perforacion: 'perforación', petrologia: 'petrología', presion: 'presión', petroleo: 'petróleo', vias: 'vías', hidraulica: 'hidráulica', teleinformaticas: 'teleinformáticas', depositos: 'depósitos', topografia: 'topografía', gestion: 'gestión', hibrida: 'híbrida', geomatica: 'geomática', metalurgica: 'metalúrgica', topicos: 'tópicos' };
