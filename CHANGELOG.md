@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.12.0] - 2026-12-29
+
+### Cambiado
+
+- «Cuadra tu horario»: oferta 2027-1 de Química.
+
 ## [0.11.0] - 2026-12-29
 
 ### Cambiado
