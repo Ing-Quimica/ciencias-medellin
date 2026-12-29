@@ -14,7 +14,10 @@ function marcar(si) {
 }
 try { casa.toggleAttribute('data-instalada', localStorage.getItem(CLAVE) === '1'); } catch { /* modo privado */ }
 addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); oferta = e; marcar(false); }); // si la ofrece, es que no está instalada
-addEventListener('appinstalled', () => { oferta = null; marcar(true); });
+// Instalada (o recién instalada): el service worker guarda todo para usarla sin internet
+const guardarTodo = () => navigator.serviceWorker?.ready.then((r) => r.active?.postMessage('instalada'));
+addEventListener('appinstalled', () => { oferta = null; marcar(true); guardarTodo(); });
+if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) guardarTodo();
 
 const ver = (cual) => ventana.querySelectorAll('[data-pasos]').forEach((n) => { n.hidden = !n.dataset.pasos.split(' ').includes(cual); });
 alTocar(seg, (v) => ver(v === pestana ? mio : v));

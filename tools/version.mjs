@@ -23,12 +23,21 @@ export function minificar(nombre, codigo) {
   return code;
 }
 
+// Lo que baja la app instalada para funcionar sin internet; rutas relativas al service worker, sirven en subcarpeta
+const SOBRA = /^(404\.html|google[0-9a-f]+\.html|sw\.js|version\.json|precache\.json|img\/og\.jpg)$|^(compartido\/|img\/app\/pantalla-)|\.(txt|xml)$/;
+export function listaSinInternet(carpeta) {
+  return readdirSync(carpeta, { recursive: true }).filter((f) => statSync(join(carpeta, f)).isFile())
+    .map((f) => String(f).split(sep).join('/')).filter((f) => !SOBRA.test(f) || /^datos\/.*\.txt$/.test(f))
+    .map((f) => (f === 'index.html' ? './' : f.replace(/\.html$/, ''))).sort();
+}
+
 export default () => ({
   name: 'version',
   hooks: {
     'astro:build:done': ({ dir }) => {
       const carpeta = fileURLToPath(dir), sw = join(carpeta, 'sw.js');
       writeFileSync(sw, minificar('sw.js', readFileSync(sw, 'utf8')));
+      writeFileSync(join(carpeta, 'precache.json'), JSON.stringify(listaSinInternet(carpeta)));
       writeFileSync(join(carpeta, 'version.json'), JSON.stringify(versionDe(carpeta)));
     },
   },

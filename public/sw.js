@@ -1,12 +1,12 @@
 /* Service worker: hace instalable la web, la deja ver sin internet y evita pedir dos veces lo mismo.
    Todo sale de la copia guardada hasta que haya un despliegue nuevo. Lo avisa /version.json, que se consulta máximo cada
-   10 minutos, al recargar o al entrar a una página sin copia. Con versión nueva la copia no se borra: queda vieja, se
+   30 minutos, al recargar o al entrar a una página sin copia. Con versión nueva la copia no se borra: queda vieja, se
    cambia al volver a pedirla y mientras tanto sirve sin internet. No toca nada de otros dominios. */
 const CACHE = 'ciencias-v1';
 const VERSION = '/version.json';
 const DIA = 24 * 60 * 60 * 1000;
-const REVISAR = 10 * 60 * 1000;
-const IMAGENES = 7 * DIA;
+const REVISAR = 30 * 60 * 1000;
+const IMAGENES = 30 * DIA;
 const OLVIDADA = 60 * DIA;
 const ESPERA = 2500; // si la red está lenta, no se espera más por la versión
 
@@ -24,7 +24,7 @@ function revisar() {
     const antes = await leer(), respuesta = await fetch(VERSION, { cache: 'no-store' });
     const { v, i } = await respuesta.json();
     if (!respuesta.ok || !v || !i) return;
-    estado = { v, i, otras: Boolean(antes.otras || (antes.i && antes.i !== i)), revisada: Date.now() };
+    estado = { v, i, otras: Boolean(antes.otras || (antes.i && antes.i !== i)), revisada: Date.now(), instalada: antes.instalada, completa: antes.completa };
     const cache = await caches.open(CACHE);
     await cache.put(VERSION, Response.json(estado));
     if (antes.v !== v) await limpiar(cache);
@@ -33,10 +33,46 @@ function revisar() {
 
 // Lo que lleva dos meses guardado sobra, como los archivos de versiones anteriores
 async function limpiar(cache) {
+  if (estado.instalada) return; // ahí se limpia al terminar de descargar la versión nueva
   for (const clave of await cache.keys()) {
     const hora = Number((await cache.match(clave))?.headers.get('x-guardada'));
     if (hora && pasaron(hora, OLVIDADA)) await cache.delete(clave);
   }
+}
+
+// Instalada como app: se baja la web completa una sola vez, y en cada versión nueva solo lo que cambió.
+// Quien apenas visita la página no descarga nada de más.
+let descarga;
+function precargar() {
+  return (descarga ??= (async () => {
+    if (!(await leer()).v) await revisar();
+    const { v, i, completa } = await leer();
+    if (!v || completa === v + i) return;
+    const cache = await caches.open(CACHE);
+    const rutas = await (await fetch(new URL('precache.json', location.href).href, { cache: 'no-store' })).json();
+    const urls = rutas.map((r) => new URL(r, location.href).href);
+    let faltan = 0;
+    for (const url of urls) {
+      const { pathname } = new URL(url), version = esImagen(pathname) ? i : v;
+      const guardada = await cache.match(url, { ignoreVary: true });
+      if (guardada && (conHuella(pathname) || guardada.headers.get('x-version') === version)) continue;
+      try {
+        const respuesta = await fetch(url, { cache: 'no-cache' });
+        if (respuesta.status !== 200) throw new Error(respuesta.status);
+        await guardar(cache, url, respuesta, version);
+      } catch { faltan++; }
+    }
+    estado.instalada = true;
+    if (!faltan) {
+      estado.completa = v + i;
+      // Ya está todo: lo que no sea de esta versión sobra
+      for (const clave of await cache.keys()) {
+        const url = clave.url ?? clave;
+        if (!urls.includes(url) && !url.endsWith('/version.json')) await cache.delete(clave);
+      }
+    }
+    await cache.put(VERSION, Response.json(estado));
+  })().catch(() => {}).finally(() => { descarga = null; }));
 }
 
 // Guarda la respuesta con su versión y la hora de este dispositivo (la del servidor puede no coincidir)
@@ -90,6 +126,7 @@ self.addEventListener('activate', (e) => e.waitUntil((async () => {
   await Promise.all(claves.filter((c) => c.startsWith('ciencias-') && c !== CACHE).map((c) => caches.delete(c)));
   await self.clients.claim();
 })()));
+self.addEventListener('message', (e) => { if (e.data === 'instalada') e.waitUntil(precargar()); });
 self.addEventListener('fetch', (e) => {
   const { origin, pathname } = new URL(e.request.url);
   if (e.request.method !== 'GET' || origin !== location.origin || pathname === VERSION) return;
