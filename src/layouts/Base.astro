@@ -17,9 +17,10 @@ import { AUTORES } from '../data/autores.js';
 interface Props { titulo: string; descripcion: string; pagina: string; indexar?: boolean }
 const { titulo, descripcion, pagina, indexar = true } = Astro.props;
 const url = new URL(Astro.url.pathname.replace(/(index)?\.html$/, ''), Astro.site).href;
-const imagen = new URL('/img/og.jpg', Astro.site).href;
+
 // Datos para buscadores (schema.org): qué es el sitio, de qué trata y quiénes lo hicieron. No se presenta como oficial.
 const inicio = new URL(import.meta.env.BASE_URL.replace(/\/?$/, '/'), Astro.site).href;
+const imagen = new URL('img/og.jpg', inicio).href;
 const datos = {
   '@context': 'https://schema.org',
   '@graph': [
