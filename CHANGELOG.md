@@ -6,6 +6,10 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+### Corregido
+
+- El script de la base de los contadores usa los nombres y carreras de esta facultad.
+
 ## [0.16.2] - 2026-12-29
 
 ### Cambiado
