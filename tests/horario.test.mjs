@@ -18,7 +18,7 @@ test('las seis carreras tienen plan y cada materia sale del catálogo único', (
 });
 
 test('el paquete de una carrera vacía conserva una fecha válida para mostrar en el planeador', () => {
-  const p = paquete(materias, planes.computacion, '2026-12-28');
+  const p = paquete(materias, { materias: {} }, '2026-12-28');
   assert.equal(p.fecha, '2026-12-28');
   assert.deepEqual(p.materias, []);
 });
@@ -30,7 +30,7 @@ test('el importador limpia nombres y prerrequisitos', () => {
 });
 
 test('de dos extracciones de la misma materia gana la más reciente', () => {
-  const de = (fecha, cupos) => ({ extraido_en: fecha, plan: '3534', asignaturas: [{ codigo: '1', nombre: 'PRUEBA', creditos: 3, tipologia_letra: 'O', programada: true, grupos: [{ grupo: 1, profesores: [], cupos_disponibles: cupos, horario: [] }] }] });
+  const de = (fecha, cupos) => ({ extraido_en: fecha, plan: '3647', asignaturas: [{ codigo: '1', nombre: 'PRUEBA', creditos: 3, tipologia_letra: 'O', programada: true, grupos: [{ grupo: 1, profesores: [], cupos_disponibles: cupos, horario: [] }] }] });
   const r = unir({ materias: {}, planes: {} }, [de('2026-12-25T10:00:00', 3), de('2026-12-20T10:00:00', 9)]);
   assert.equal(r.materias['1'].grupos[0][2], 3);
 });
@@ -81,11 +81,11 @@ test('la pantalla de elegir carrera se puede escribir en el build, sin depender 
   assert.match(readFileSync(new URL('../src/pages/horario.astro', import.meta.url), 'utf8'), /set:html=\{renderToString\(/);
 });
 
-const parcial = { extraido_en: '2026-12-28T10:00:00', plan: 'INGENIERÍA DE SISTEMAS E INFORMÁTICA 3534', asignaturas: [{ codigo: '1', nombre: 'UNO', creditos: 3, tipologia_letra: 'O', programada: true, prerrequisitos: '7 SIETE (M); 8 OCHO; 9 Nueve (M, 1 de)', grupos: [{ grupo: '1', profesores: [], cupos_disponibles: 5, horario: [{ dia: 'LUNES', inicio: '08:00', fin: '10:00', aula: '21-417' }] }] }] };
+const parcial = { extraido_en: '2026-12-28T10:00:00', plan: 'INGENIERÍA DE SISTEMAS E INFORMÁTICA 3647', asignaturas: [{ codigo: '1', nombre: 'UNO', creditos: 3, tipologia_letra: 'O', programada: true, prerrequisitos: '7 SIETE (M); 8 OCHO; 9 Nueve (M, 1 de)', grupos: [{ grupo: '1', profesores: [], cupos_disponibles: 5, horario: [{ dia: 'LUNES', inicio: '08:00', fin: '10:00', aula: '21-417' }] }] }] };
 
 test('una extracción parcial marca su semestre y no quita ni toca las demás materias', () => {
   const vieja = { nombre: 'Dos', creditos: 2, pide: [], al: '2026-12-25', grupos: [] };
-  const previo = { planes: { sistemas: { plan: '3534', materias: { 1: 'O', 2: 'T' } } }, materias: { 1: { ...vieja, nombre: 'Uno', grupos: [['1', [], 0, '', [[0, 6, 8, '21-417', 1]]]] }, 2: vieja } };
+  const previo = { planes: { computacion: { plan: '3647', materias: { 1: 'O', 2: 'T' } } }, materias: { 1: { ...vieja, nombre: 'Uno', grupos: [['1', [], 0, '', [[0, 6, 8, '21-417', 1]]]] }, 2: vieja } };
   const r = unir(previo, [parcial], { parcial: true, sem: '2027-1' });
   assert.deepEqual(r.planes, previo.planes);
   assert.deepEqual(r.materias['2'], vieja);
@@ -113,25 +113,25 @@ test('se sabe de qué semestre es lo elegido, y si está mezclado', () => {
 
 test('cada carrera conserva sus prerrequisitos aunque comparta la materia', () => {
   const previo = {
-    planes: { sistemas: { plan: '3534', materias: { 1: 'O' } }, civil: { plan: '3530', materias: { 1: 'B' } } },
+    planes: { computacion: { plan: '3647', materias: { 1: 'O' } }, biologica: { plan: '3505', materias: { 1: 'B' } } },
     materias: { 1: { nombre: 'Uno', creditos: 3, pide: ['Siete'], al: '2026-12-25', grupos: [['1', [], 0, '', []]] } },
   };
-  const r = unir(previo, [{ ...parcial, plan: 'INGENIERÍA CIVIL 3530' }], { parcial: true, sem: '2027-1' });
+  const r = unir(previo, [{ ...parcial, plan: 'INGENIERÍA CIVIL 3505' }], { parcial: true, sem: '2027-1' });
   const pide = (carrera) => paquete(r.materias, r.planes[carrera]).materias[0][4];
-  assert.deepEqual(pide('civil'), ['Siete', 'Ocho o Nueve']);
-  assert.deepEqual(pide('sistemas'), ['Siete']);
+  assert.deepEqual(pide('biologica'), ['Siete', 'Ocho o Nueve']);
+  assert.deepEqual(pide('computacion'), ['Siete']);
 });
 
 test('un grupo que el SIA no le muestra a una carrera no se borra para las demás', () => {
   const g = (id) => ({ ...parcial.asignaturas[0].grupos[0], grupo: id }), con = (plan, hora, ...ids) => ({ ...parcial, plan, extraido_en: `2026-12-28T${hora}:00:00Z`, asignaturas: [{ ...parcial.asignaturas[0], grupos: ids.map(g) }] });
   const vacio = (plan) => ({ plan, materias: { 1: 'T' } }), opciones = { parcial: true, sem: '2027-1' };
   const ids = (r, carrera) => paquete(r.materias, r.planes[carrera]).materias[0][5].map((x) => x[0]);
-  const previo = { planes: { sistemas: vacio('3534'), electrica: vacio('3535') }, materias: { 1: { nombre: 'Uno', creditos: 3, pide: [], al: '2026-12-25', grupos: [] } } };
-  const uno = unir(previo, [con('X 3534', '10', '1', '2')], opciones);
-  const dos = unir(uno, [con('X 3535', '11', '2')], opciones); // en otra tanda
-  const juntas = unir(previo, [con('X 3534', '10', '1', '2'), con('X 3535', '11', '2')], opciones);
-  for (const r of [dos, juntas]) { assert.deepEqual(ids(r, 'sistemas'), ['1', '2']); assert.deepEqual(ids(r, 'electrica'), ['2']); }
-  const cerrado = unir(dos, [con('X 3534', '12', '2')], opciones); // a nadie se le muestra ya: se va
+  const previo = { planes: { computacion: vacio('3647'), estadistica: vacio('3504') }, materias: { 1: { nombre: 'Uno', creditos: 3, pide: [], al: '2026-12-25', grupos: [] } } };
+  const uno = unir(previo, [con('X 3647', '10', '1', '2')], opciones);
+  const dos = unir(uno, [con('X 3504', '11', '2')], opciones); // en otra tanda
+  const juntas = unir(previo, [con('X 3647', '10', '1', '2'), con('X 3504', '11', '2')], opciones);
+  for (const r of [dos, juntas]) { assert.deepEqual(ids(r, 'computacion'), ['1', '2']); assert.deepEqual(ids(r, 'estadistica'), ['2']); }
+  const cerrado = unir(dos, [con('X 3647', '12', '2')], opciones); // a nadie se le muestra ya: se va
   assert.deepEqual(cerrado.materias['1'].grupos.map((x) => x[0]), ['2']);
 });
 
@@ -176,15 +176,15 @@ test('las materias se piden una vez y se vuelven a pedir solo si cambian', async
 
 test('una carrera conserva sus prerrequisitos si la materia no viene en su archivo', () => {
   const de = (plan, hora, codigo, pide) => ({ extraido_en: `2026-12-28T${hora}:00:00Z`, plan, asignaturas: [{ codigo, nombre: 'UNA', creditos: 3, tipologia_letra: 'T', programada: true, prerrequisitos: pide, grupos: [] }] });
-  const previo = { planes: { sistemas: { plan: '3534', materias: { 1: 'T', 2: 'T' } }, electrica: { plan: '3535', materias: { 1: 'T' } } }, materias: Object.fromEntries(['1', '2'].map((c) => [c, { nombre: 'Una', creditos: 3, pide: ['Lo de antes'], al: '2026-12-25', grupos: [['1', [], 3, '', []]] }])) };
-  const r = unir(previo, [de('3534', '10', '2', null), de('3535', '11', '1', '9 Otra cosa (M)')], { parcial: true, sem: '2027-1' });
+  const previo = { planes: { computacion: { plan: '3647', materias: { 1: 'T', 2: 'T' } }, estadistica: { plan: '3504', materias: { 1: 'T' } } }, materias: Object.fromEntries(['1', '2'].map((c) => [c, { nombre: 'Una', creditos: 3, pide: ['Lo de antes'], al: '2026-12-25', grupos: [['1', [], 3, '', []]] }])) };
+  const r = unir(previo, [de('3647', '10', '2', null), de('3504', '11', '1', '9 Otra cosa (M)')], { parcial: true, sem: '2027-1' });
   const pide = (c) => paquete(r.materias, r.planes[c]).materias.find((m) => m[0] === '1')[4];
-  assert.deepEqual(pide('sistemas'), ['Lo de antes']); assert.deepEqual(pide('electrica'), ['Otra cosa']);
+  assert.deepEqual(pide('computacion'), ['Lo de antes']); assert.deepEqual(pide('estadistica'), ['Otra cosa']);
 });
 
 test('un horario cuenta como armado desde tres materias, en cualquiera de sus variantes', () => {
   const m = (n) => Array.from({ length: n }, (_, i) => ['300' + i, '1']);
-  assert.deepEqual(armados({ por: { sistemas: { variantes: [m(1), m(3)] }, civil: { variantes: [m(2)] }, control: {} } }), ['sistemas']);
+  assert.deepEqual(armados({ por: { computacion: { variantes: [m(1), m(3)] }, biologica: { variantes: [m(2)] }, control: {} } }), ['computacion']);
   assert.deepEqual(armados(null), []);
   assert.deepEqual(renglones({ conectados: 1, armados: 0 }), [['1', 'conectado']]);
   assert.deepEqual(renglones({ conectados: 12345, armados: 1 }), [['12.345', 'conectados'], ['1', 'horario', 'armado']]);
