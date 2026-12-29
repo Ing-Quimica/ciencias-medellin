@@ -1,6 +1,6 @@
 {
   "name": "ciencias-medellin",
-  "version": "0.13.0",
+  "version": "0.13.1",
   "description": "Hub estudiantil de la Facultad de Ciencias, UNAL Medellín",
   "private": true,
   "type": "module",
