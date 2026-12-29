@@ -6,6 +6,12 @@ Todos los cambios relevantes de Minas Medellín se documentan aquí. El formato 
 
 ## [Sin publicar]
 
+## [0.13.1] - 2026-12-29
+
+### Cambiado
+
+- «Cuadra tu horario»: «¿Eres de otra facultad?» resalta más.
+
 ## [0.13.0] - 2026-12-29
 
 ### Añadido
